@@ -248,8 +248,82 @@ function Appointment() {
 
 
 function Contact() {
-  const maps = 'https://www.google.com/maps/search/?api=1&query=SRH+Diagnostics+Chainpur+Narayanpur+Jamtara+Jharkhand';
-  return <section className="contact" id="contact"><div className="contact-heading"><p className="eyebrow">VISIT OR CONTACT US</p><h2>We’re close by.</h2></div><div className="contact-grid"><a className="contact-item" href={maps} target="_blank" rel="noreferrer"><MapPin/><span><small>OUR LOCATION</small><strong>Chainpur, Narayanpur,<br/>Jamtara, Jharkhand</strong><b className="contact-link">Open map <ArrowUpRight size={15}/></b></span></a><a className="contact-item" href={`tel:${phone}`}><Phone/><span><small>CALL US</small><strong>{phone}</strong><b className="contact-link">Call now <ArrowUpRight size={15}/></b></span></a><div className="contact-item"><Clock/><span><small>OPENING HOURS</small><strong>7:00 AM – 7:00 PM</strong><p>Daily · Confirm by phone</p></span></div></div></section>;
+  const maps = 'https://maps.app.goo.gl/FSvjZfgTcurFQySA7';
+
+  return (
+    <section className="contact" id="contact">
+      <div className="contact-heading">
+        <p className="eyebrow">VISIT OR CONTACT US</p>
+        <h2>We’re close by.</h2>
+      </div>
+
+      <div className="contact-grid">
+        <a className="contact-item" href={maps} target="_blank" rel="noreferrer">
+          <MapPin />
+          <span>
+            <small>OUR LOCATION</small>
+            <strong>Chainpur, Narayanpur,<br />Jamtara, Jharkhand</strong>
+            <b className="contact-link">Open map <ArrowUpRight size={15} /></b>
+          </span>
+        </a>
+
+        <a className="contact-item" href={`tel:${phone}`}>
+          <Phone />
+          <span>
+            <small>CALL US</small>
+            <strong>{phone}</strong>
+            <b className="contact-link">Call now <ArrowUpRight size={15} /></b>
+          </span>
+        </a>
+
+        <div className="contact-item">
+          <Clock />
+          <span>
+            <small>OPENING HOURS</small>
+            <strong>7:00 AM – 7:00 PM</strong>
+            <p>Daily · Confirm by phone</p>
+          </span>
+        </div>
+      </div>
+
+      <div className="location-map-wrap">
+        <div className="location-map-heading">
+          <div>
+            <p className="eyebrow">FIND US ON THE MAP</p>
+            <h3>Find SRH Diagnostics Chainpur</h3>
+            <p>Use the map below to view our location and plan your visit.</p>
+          </div>
+          <a className="button button-primary location-directions-top" href={maps} target="_blank" rel="noreferrer">
+            <MapPin size={17} /> Get directions <ArrowUpRight size={17} />
+          </a>
+        </div>
+
+        <div className="location-map-card">
+          <div className="location-map-frame">
+            <iframe
+              title="SRH Diagnostics Chainpur location on Google Maps"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58309.15270437182!2d86.49442704599609!3d24.01970617327718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f6b4489889341f%3A0x75eeef37865419f7!2sSRH%20DIAGNOSTICS%20CHAINPUR!5e0!3m2!1sen!2sin!4v1796727617380!5m2!1sen!2sin"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+
+          <div className="location-map-details">
+            <span className="location-pin"><MapPin size={21} /></span>
+            <p className="location-details-label">OUR LABORATORY</p>
+            <h4>SRH DIAGNOSTICS CHAINPUR</h4>
+            <p className="location-address">Chainpur, Narayanpur,<br />Jamtara, Jharkhand</p>
+            <div className="location-detail-line"><Clock size={16} /><span>Open daily · 7 AM–7 PM</span></div>
+            <div className="location-detail-line"><Phone size={16} /><a href={`tel:${phone}`}>{phone}</a></div>
+            <a className="button button-green location-directions-button" href={maps} target="_blank" rel="noreferrer">
+              Get directions <ArrowUpRight size={17} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Footer() { return <footer className="footer"><div className="footer-main"><Brand footer/><p>Local diagnostics. Thoughtful care.<br/>Serving Chainpur and nearby communities.</p><a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer" className="footer-wa"><MessageCircle size={17}/> WhatsApp</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SRH Diagnostics Chainpur</span><span>Medical testing information is confirmed directly with the laboratory.</span></div></footer>; }
